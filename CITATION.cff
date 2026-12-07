@@ -1,12 +1,16 @@
 cff-version: 1.2.0
-message: "Please cite the fixed software release used in your work."
+message: "Please cite the accompanying Perspective and this repository when reusing these materials."
+title: "Depth-state-greenhouse-gas framework: GCB submission materials"
 type: software
-title: "Depth-state-greenhouse-gas framework"
-version: 1.0.13
-date-released: 2026-11-22
-license: MIT
-url: "https://github.com/geochem1222/ds-ghg-framework"
-repository-code: "https://github.com/geochem1222/ds-ghg-framework"
 authors:
-  - name: "DS-GHG framework authors"
-abstract: "An illustrative two-layer sediment-water greenhouse-gas model, matched process-evaluation designs, and conceptual figure scripts accompanying the depth-state-greenhouse-gas framework."
+  - family-names: Ding
+    given-names: Hu
+  - family-names: Yue
+    given-names: Zhanpeng
+  - family-names: Liu
+    given-names: Congqiang
+repository-code: "https://github.com/geochem1222/ds-ghg-framework"
+url: "https://github.com/geochem1222/ds-ghg-framework"
+date-released: 2026-12-06
+license: MIT
+abstract: "Editable manuscript figures and code for conditional greenhouse-gas response scenarios across water-depth histories."

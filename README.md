@@ -1,65 +1,40 @@
 # Depth-state-greenhouse-gas framework
 
-This repository accompanies the Perspective **Water depth reshapes greenhouse-gas responses to global change in freshwater systems**. It contains an illustrative two-layer sediment-water model, its input parameters and numerical checks, and the scripts used to construct the three conceptual figures.
+Companion materials for the Perspective **Water depth reshapes freshwater greenhouse-gas responses to global change**, prepared for Global Change Biology.
 
-Release **v1.0.13** provides a fixed source version for review and reuse under the MIT License.
+Water-depth histories influence heat and light exposure, oxidant supply, gas production and consumption, storage and atmospheric exchange. The manuscript develops a conceptual depth-state-greenhouse-gas framework and conditional comparisons for CO₂, CH₄ and N₂O.
 
-## Scientific design
+## Current materials
 
-Water-depth history changes the transmission of heat and light, oxidant supply, gas storage and exchange. The framework connects these states to gas-specific production, consumption and atmospheric release. Matched forcing comparisons across depth histories distinguish changes in response magnitude, timing and cumulative exchange.
-
-The numerical implementation couples upper water, lower water and active sediment. It represents heat and oxygen exchange, aggregate CO2, CH4 and N2O reactions, electron-acceptor-dependent anaerobic methane oxidation and pressure-sensitive methane ebullition. Its prescribed parameters and 23 scenarios support mechanistic exploration. Calibration uses independent temperature, chemistry, reaction-rate and gas-inventory observations.
-
-## Contents
-
-| File or directory | Contents |
+| File | Purpose |
 | --- | --- |
-| `depth_ghg_model.py` | Coupled model and scenario runner |
-| `test_depth_ghg_model.py` | Nine numerical and directional checks |
-| `parameters.csv` | 103 parameter records with units and indicative ranges |
-| `scenarios.csv` | 23 prescribed no-plant scenarios |
-| `model-equations.md` | State variables, equations, units and implementation assumptions |
-| `evaluation-plan.md` | Matched experiments, independent budgets and forecast evaluation |
-| `docs/implementation.md` | Detailed implementation guide |
-| `figures/` | Conceptual figure scripts and their underlying geometry and curve definitions |
-| `docs/figure-provenance.md` | Origin and interpretation of the figure elements |
-| `requirements.txt` | Recorded dependency versions |
+| `Figure_3.py` | Prescribed scenario trajectories, cumulative integrals and PDF/SVG/PNG export for Figure 3 |
+| `Figure_1.svg` | Editable source of Figure 1 |
+| `Figure_2.svg` | Editable source of Figure 2 |
+| `Figure_3.svg` | Current editable Figure 3 export |
+| `requirements.txt` | Python dependencies for Figure 3 |
+| `CITATION.cff` | Citation metadata |
 | `LICENSE` | MIT License |
 
-## Installation and execution
+## Reproduce Figure 3
 
-The recorded execution environment used Python 3.12.14. Create and activate a local environment, then install the pinned dependencies:
+Run from the repository root in a Python environment with NumPy and Matplotlib:
 
-```bash
-python -m venv .venv
-# Activate .venv in your shell.
+```shell
 python -m pip install -r requirements.txt
-python -m unittest -v test_depth_ghg_model.py
-python depth_ghg_model.py
+python Figure_3.py
 ```
 
-The model writes time series, scenario summaries and an illustrative response plot to `outputs/`. The `--no-plot` option selects CSV output.
+The script writes `Figure_3.pdf`, `Figure_3.svg` and `Figure_3.png` beside itself. SVG text remains editable. Figures 1 and 2 are supplied as editable SVG artwork.
 
-Generate the manuscript figures from the repository root:
+## Scenario design
 
-```bash
-python figures/generate_current_figures.py
-# Or select one figure:
-python figures/generate_current_figures.py --figure 3
-```
+Each scenario compares disturbance-minus-control exchange under two water-depth histories, a constant lower level and an initially higher level followed by drawdown. Within each history, the disturbed column and its control follow the same water-level trajectory. Positive responses indicate greater release or weaker uptake. Supporting Information Table S2 provides scenario assumptions, empirical context and discriminating tests.
 
-The figure scripts export editable-text SVG, PDF, PNG and TIFF, together with layout and curve checks. Arial, Helvetica or DejaVu Sans are used in that order according to font availability. Numerical arrays retain the supplied definitions across font choices.
+Figure 3b specifies a nutrient-pulse scenario in which enhanced fixation dominates under lower water, while delayed mineralization outweighs fixation under initially higher water. Figure 3c specifies a heat-pulse scenario with delayed methane release during drawdown. Its storage branch and constant-depth reference have equal cumulative exchange. An additional oxidation branch has lower cumulative exchange. Figure 3d specifies a nitrate-pulse scenario with a smaller N₂O response under initially deeper water as reduction to N₂ increases.
 
-## Figure 3 and the numerical model
+Smooth pulse functions prescribe the flux trajectories. Trapezoidal integration calculates cumulative responses in arbitrary within-gas units. Vertical scales are specific to each gas and row. The script checks the signs and cumulative relationships underlying these comparisons. These checks establish the intended scenario arithmetic. Empirical tests follow the measurements and comparisons in Supporting Information Tables S2 and S3.
 
-Figure 3a maps the framework's state and flux relationships. Panels b-d are prescribed, dimensionless response hypotheses. Smooth pulse functions define the temperature and emission trajectories, and trapezoidal integration gives cumulative excess emissions. Panel d normalizes delayed release to the same integrated amount as its reference, with non-negative temporary storage and equal final inventories. These plots express the conditional contrasts to be tested.
+## Citation and reuse
 
-The two-layer model has its own scenario calculations and outputs in `outputs/`. Model experiments and conceptual figure generation are separate execution paths. [Figure provenance](docs/figure-provenance.md) explains the construction in detail.
-
-## Version and citation
-
-The model, numerical tests and CSV inputs retain the bytes of the reviewed supplementary archive, version 1.0.13. The release also includes the adopted figure sources. Use the fixed release or its commit identifier when referring to this code:
-
-<https://github.com/geochem1222/ds-ghg-framework/releases/tag/v1.0.13>
-
-`CITATION.cff` supplies the software citation metadata. A DOI archive can preserve this same release for the final publication citation.
+The default branch contains the current GCB submission materials. The repository address is https://github.com/geochem1222/ds-ghg-framework. `CITATION.cff` supplies citation metadata. Code and artwork are distributed under the MIT License.
