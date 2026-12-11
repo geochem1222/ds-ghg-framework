@@ -27,7 +27,7 @@ Cumulative response is the area above zero minus the area below zero. Each gas h
 python ToC_Graphic.py
 ```
 
-This script draws original conceptual artwork at 110 mm by 20 mm. Labels use 10-point type at that size. It produces PDF, editable SVG and 600-dpi PNG files. The graphic depicts water-depth controls, gross sources and sinks, and gas storage and atmospheric exchange; it contains no numerical response data.
+This script draws original conceptual artwork at 55 mm by 50 mm. Labels use 10-point type at that size. It produces PDF, editable SVG and 600-dpi PNG files. The graphic uses a submerged sediment–water cross-section to connect water-level change, light and heat input, nutrient supply, oxygen renewal, reactions, gas storage and atmospheric exchange. Outlined sediment cavities and rising bubbles denote methane free gas. Arrows identify pathways; their widths do not quantify rates or impose a universal emission direction. The artwork contains no numerical response data.
 
 ## Files
 
