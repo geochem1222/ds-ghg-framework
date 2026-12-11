@@ -1,6 +1,6 @@
 # Depth-state-greenhouse-gas framework
 
-Companion code and editable figures for **Water depth reshapes freshwater greenhouse-gas responses to global change**, prepared for Global Change Biology.
+Companion code and editable figures for **Water depth reshapes freshwater greenhouse-gas responses to global change**.
 
 ## Reproduce Figure 3
 
@@ -13,11 +13,11 @@ The script writes Figure_3.pdf, Figure_3.svg and Figure_3.png beside itself. Fig
 
 ## Scientific design
 
-Figure 3 compares a common heat, nutrient or nitrate pulse across constant low water and initially higher water followed by drawdown. Each response is exchange in a perturbed column minus exchange in a control following the same depth history. Supporting Information Table S1 documents the assumptions, dimensionless parameters, empirical context and tests.
+Figure 3 compares a common heat, nutrient or nitrate pulse across constant low water and initially higher water followed by drawdown. Each response is exchange in a perturbed column minus exchange in a control following the same depth history. Supplementary Materials Table S1 documents the assumptions, dimensionless parameters, empirical context and tests.
 
 The illustrative calculation represents heat storage, carbon fixation and mineralization, methane production and partitioning between dissolved and free-gas stores, bubble release and dissolution, methane oxidation, nitrate delivery and N2O formation and reduction. Withdrawal exports dissolved constituents and heat from the changing water column. Smooth input pulses have unit time integral. Positive responses indicate greater release or weaker uptake.
 
-An explicit time-step inventory update is paired with cumulative flux integration using the same left-edge convention. Assertions check compartment and whole-scenario balances, the signs of CO2 responses, attenuated and delayed warming under deeper water, delayed methane release and smaller cumulative CH4 and N2O responses in the illustrated deeper history. These are dimensionless conditional calculations with prescribed parameters. Their empirical evaluation is set out in Supporting Information Tables S1 and S3.
+An explicit time-step inventory update is paired with cumulative flux integration using the same left-edge convention. Assertions check compartment and whole-scenario balances, the signs of CO2 responses, attenuated and delayed warming under deeper water, delayed methane release and smaller cumulative CH4 and N2O responses in the illustrated deeper history. These are dimensionless conditional calculations with prescribed parameters. Their empirical evaluation is set out in Supplementary Materials Tables S1 and S3.
 
 Cumulative response is the area above zero minus the area below zero. Each gas has its own vertical scale, shared by the two water-depth histories. The three gas rows illustrate different applied disturbances.
 
