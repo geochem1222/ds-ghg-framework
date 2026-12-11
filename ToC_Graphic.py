@@ -16,6 +16,7 @@ from matplotlib.colors import LinearSegmentedColormap
 mpl.rcParams.update({'font.family': 'sans-serif',
                      'font.sans-serif': ['DejaVu Sans'],
                      'font.size': 10, 'svg.fonttype': 'none',
+                     'mathtext.fontset': 'dejavusans',
                      'pdf.fonttype': 42, 'svg.hashsalt': 'ds-ghg-toc-v2'})
 OUT = Path(__file__).resolve().parent
 fig = plt.figure(figsize=(55/25.4, 50/25.4), facecolor='white')
@@ -78,7 +79,7 @@ for x,y in [(43,31.6),(45.1,29.5),(42.8,26.9)]:
 
 # Oxygen renewal, sediment reactions, and gas retention share the same scene.
 arrow((18,32.5),(12,24),color=teal,rad=.38,lw=.9,scale=7,zorder=6)
-label(10,27.5,'O₂',color=teal)
+label(8.4,27.5,r'$\mathrm{O}_{2}$',color=teal)
 arrow((17,14.6),(23,15.5),color=rust,rad=-.6,lw=.95,scale=7,zorder=7)
 arrow((23,13.1),(17.3,12.5),color=teal,rad=-.55,lw=.95,scale=7,zorder=7)
 label(19.8,16.8,'+',color=rust)
@@ -89,14 +90,14 @@ for x,y in [(28,21),(31,18.6),(34.7,23.2),(39.3,20),(37,16.9),(32.4,25)]:
 label(35.6,27.5,'Storage',color=ink)
 for x,y,r in [(39.9,10.1,.9),(42.1,9.5,.65),(43.7,10.7,.8)]:
     ax.add_patch(Circle((x,y),r,facecolor='#f7f2e6',edgecolor=rust,lw=.65,zorder=6))
-label(33.8,9.2,'CH₄',color=rust)
+label(33.8,9.2,r'$\mathrm{CH}_{4}$',color=rust)
 for x,y,r in [(41.1,15.3,.52),(42.1,20.6,.52),(42.8,25.8,.52)]:
     ax.add_patch(Circle((x,y),r,facecolor='white',edgecolor=rust,lw=.65,zorder=7))
 arrow((42.8,27.5),(39.6,39),color=rust,rad=.1,lw=.8,scale=7,zorder=7)
 # Bidirectional exchange avoids imposing a universal net emission direction.
 arrow((25,32.7),(25,42.1),color=teal,lw=.8,scale=7,zorder=7)
 arrow((29,41.6),(29,33),color=teal,lw=.8,scale=7,zorder=7)
-label(27.5,47.1,'CO₂   CH₄   N₂O',weight='bold')
+label(27.5,47.1,r'$\mathbf{CO}_{\mathbf{2}}\quad\mathbf{CH}_{\mathbf{4}}\quad\mathbf{N}_{\mathbf{2}}\mathbf{O}$')
 label(27.5,3.2,'Magnitude and timing')
 
 # Preserve nominal dimensions; no tight bounding box changes journal geometry.
